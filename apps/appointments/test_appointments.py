@@ -62,3 +62,12 @@ class AgendamentosTestCase(TestCase):
             'status': 'canceled'
         })
         self.assertEqual(response.data['status'], 'canceled')
+        
+    def test_agendamento_data_passado(self):
+        response = self.client.post('/api/appointments/', {
+            'service': self.service.id,
+            # Data no passado, apenas para ajudar a entender 
+            'appointment_date': "2025-05-30T10:00:00"
+        })
+        self.assertEqual(response.status_code, 400)
+        self.assertIn('O agendamento deve ser no futuro', str(response.data))

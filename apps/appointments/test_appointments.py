@@ -50,3 +50,15 @@ class AgendamentosTestCase(TestCase):
         self.client.credentials(HTTP_AUTHORIZATION='Bearer ' + self.token2)
         response = self.client.get('/api/appointments/')
         self.assertEqual(len(response.data), 0)
+        
+    def test_cancelamento(self):
+        response = self.client.post('/api/appointments/', {
+            'service': self.service.id,
+            'appointment_date': "2026-05-30T10:00:00"
+        })
+        appointment_id = response.data['id']
+        
+        response = self.client.patch(f'/api/appointments/{appointment_id}/', {
+            'status': 'canceled'
+        })
+        self.assertEqual(response.data['status'], 'canceled')

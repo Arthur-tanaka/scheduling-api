@@ -83,7 +83,6 @@ REST_FRAMEWORK = {
 CELERY_BROKER_URL = config('REDIS_URL')
 CELERY_RESULT_BACKEND = config('REDIS_URL')
 CELERY_BEAT_SCHEDULER = 'django_celery_beat.schedulers:DatabaseScheduler'
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 CELERY_BEAT_SCHEDULE = {
     'check-upcoming-appointments': {
         'task': 'apps.appointments.tasks.check_upcoming_appointments',
@@ -91,9 +90,9 @@ CELERY_BEAT_SCHEDULE = {
     },
 }
 
-# SendGrid
-SENDGRID_API_KEY = config('SENDGRID_API_KEY')
-DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL')
+# E-mail (exibido no console do worker; nenhum e-mail real é enviado)
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default='nao-responda@example.com')
 
 # i18n
 LANGUAGE_CODE = 'pt-br'
